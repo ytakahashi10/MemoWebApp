@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>メモ詳細</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>メモ詳細</h2>
+        <p>ID: ${id}</p>
+        <form action="/edit" method="POST" style="display:inline;">
+            <input type="hidden" name="id" value="${id}">
+            <label>タイトル</label>
+            <textarea type="title" name="title" maxlength="20" required>${title}</textarea><br>
+            <label>本文</label>
+            <textarea type="text" name="text" maxlength="200" required>${text}</textarea><br>
+            <button type="submit">保存</button>
+        </form>
+
+        <form action="/delete" method="POST" onsubmit="return confirm('本当に削除しますか？');" style="display:inline;">
+            <input type="hidden" name="id" value="${id}">
+            <button type="submit" style="background-color:darkred;">削除</button>
+        </form>
+        <div style="margin-top:15px;">
+            <a href="/">戻る</a>
+        </div>
+    </div>
+</body>
+</html>

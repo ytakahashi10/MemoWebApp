@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Memo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>メモを入力</h1>
+    <form action="/submit" method="POST">
+        <textarea type="title" name="title" placeholder="タイトル 20文字まで" maxlength="20" required></textarea><br>
+        <textarea type="text" name="text" placeholder="メモ 200文字まで" maxlength="200" required></textarea><br>
+        <button type="save">保存</button>
+    </form>
+
+    <h2>保存済みメモ一覧</h2>
+    ${memoList}
+</div>
+</body>
+</html>
